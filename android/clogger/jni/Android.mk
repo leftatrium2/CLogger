@@ -102,7 +102,7 @@ LOCAL_C_INCLUDES += \
 	../../../lib/3rd/Clogan \
 	../../../lib/3rd/mbedtls/include 
 	
-LOCAL_CFLAGS += -std=c99 -DANDROID -DDEBUG
+LOCAL_CFLAGS += -std=c99 -DANDROID -DDEBUG -Wno-error=implicit-function-declaration
 LOCAL_LDLIBS += -llog -lz
 
 include $(BUILD_SHARED_LIBRARY)

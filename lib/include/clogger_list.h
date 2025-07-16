@@ -2,6 +2,7 @@
 #define __CLOGGER_LIST_H__
 
 #include <pthread.h>
+#include <stdint.h>
 #include "clogger_lock.h"
 
 struct list_head
