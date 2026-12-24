@@ -1,0 +1,24 @@
+pluginManagement {
+    repositories {
+        maven { url = uri("https://mirrors.huaweicloud.com/repository/maven/") }
+    }
+    resolutionStrategy {
+        eachPlugin {
+            if (requested.id.id == "therouter") {
+                useModule("cn.therouter:plugin:${requested.version}")
+            }
+        }
+    }
+}
+rootProject.name = "CLogger"
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        maven { url = uri("https://mirrors.huaweicloud.com/repository/maven/") }
+        maven { url = uri("https://www.jitpack.io") }
+//        maven { url = uri("https://repo.eclipse.org/content/repositories/paho-snapshots/") }
+    }
+}
+
+include(":app")
+include(":clogger")

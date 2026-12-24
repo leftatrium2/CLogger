@@ -31,8 +31,6 @@ class MainActivity : AppCompatActivity() {
             }
         }
         findViewById<Button>(R.id.btn3).setOnClickListener {
-
-
             // verbose
             CLoggerJNIHelper.loganLogV_S(
                 LogType.APACHE, DemoT.DemoT.toString(), "打印日志，verbose，apache", null
