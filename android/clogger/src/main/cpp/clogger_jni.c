@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <stdarg.h>
 #include <string.h>
 #include <memory.h>
@@ -135,6 +136,7 @@ static void jni_logan_log_v(JNIEnv *env, jobject thiz, jstring type, jstring tag
     const char *fmt_str = (*env)->GetStringUTFChars(env, msg, 0);
     clogger_internal_e("logan s_log verbose: [%s] %s\n", tag_str, fmt_str);
     clogger_logan_logv(create_logan_ref(type_str, CLOGGER_LEVEL_VERBOSE, tag_str, fmt_str));
+    (*env)->ReleaseStringUTFChars(env, type, type_str);
     (*env)->ReleaseStringUTFChars(env, tag, tag_str);
     (*env)->ReleaseStringUTFChars(env, msg, fmt_str);
 }
@@ -145,7 +147,8 @@ static void jni_logan_log_i(JNIEnv *env, jobject thiz, jstring type, jstring tag
     const char *tag_str = (*env)->GetStringUTFChars(env, tag, 0);
     const char *fmt_str = (*env)->GetStringUTFChars(env, msg, 0);
     clogger_internal_e("logan s_log info: [%s] %s\n", tag_str, fmt_str);
-    clogger_logan_logv(create_logan_ref(type_str, CLOGGER_LEVEL_INFO, tag_str, fmt_str));
+    clogger_logan_logi(create_logan_ref(type_str, CLOGGER_LEVEL_INFO, tag_str, fmt_str));
+    (*env)->ReleaseStringUTFChars(env, type, type_str);
     (*env)->ReleaseStringUTFChars(env, tag, tag_str);
     (*env)->ReleaseStringUTFChars(env, msg, fmt_str);
 }
@@ -157,6 +160,7 @@ static void jni_logan_log_d(JNIEnv *env, jobject thiz, jstring type, jstring tag
     const char *fmt_str = (*env)->GetStringUTFChars(env, msg, 0);
     clogger_internal_e("logan s_log debug: [%s] %s\n", tag_str, fmt_str);
     clogger_logan_logd(create_logan_ref(type_str, CLOGGER_LEVEL_DEBUG, tag_str, fmt_str));
+    (*env)->ReleaseStringUTFChars(env, type, type_str);
     (*env)->ReleaseStringUTFChars(env, tag, tag_str);
     (*env)->ReleaseStringUTFChars(env, msg, fmt_str);
 }
@@ -168,6 +172,7 @@ static void jni_logan_log_w(JNIEnv *env, jobject thiz, jstring type, jstring tag
     const char *fmt_str = (*env)->GetStringUTFChars(env, msg, 0);
     clogger_internal_e("logan s_log warning: [%s] %s\n", tag_str, fmt_str);
     clogger_logan_logw(create_logan_ref(type_str, CLOGGER_LEVEL_WARNING, tag_str, fmt_str));
+    (*env)->ReleaseStringUTFChars(env, type, type_str);
     (*env)->ReleaseStringUTFChars(env, tag, tag_str);
     (*env)->ReleaseStringUTFChars(env, msg, fmt_str);
 }
@@ -179,6 +184,7 @@ static void jni_logan_log_e(JNIEnv *env, jobject thiz, jstring type, jstring tag
     const char *fmt_str = (*env)->GetStringUTFChars(env, msg, 0);
     clogger_internal_e("logan s_log error: [%s] %s\n", tag_str, fmt_str);
     clogger_logan_loge(create_logan_ref(type_str, CLOGGER_LEVEL_ERROR, tag_str, fmt_str));
+    (*env)->ReleaseStringUTFChars(env, type, type_str);
     (*env)->ReleaseStringUTFChars(env, tag, tag_str);
     (*env)->ReleaseStringUTFChars(env, msg, fmt_str);
 }

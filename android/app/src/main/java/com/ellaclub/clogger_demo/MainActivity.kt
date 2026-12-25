@@ -13,6 +13,8 @@ class MainActivity : AppCompatActivity() {
     private var isEnablePrintable: Boolean = false
     private var isEnableSavefile: Boolean = false
     private var isenableLogan: Boolean = false
+    private val logExecutor = Executors.newFixedThreadPool(10)
+    private val dispatchExecutor = Executors.newSingleThreadExecutor()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.main_activity)
@@ -132,15 +134,15 @@ class MainActivity : AppCompatActivity() {
             )
         }
         findViewById<Button>(R.id.btn4).setOnClickListener {
-            for (i in 0..499999) {
-                val step = i
-                val executorService = Executors.newFixedThreadPool(10);
-                executorService.submit(Runnable {
-                    CLogger.d(
-                        DemoT.DemoT,
-                        "打印日志9，thread_id: [" + Thread.currentThread().id + "]，index：" + step
-                    )
-                })
+            dispatchExecutor.submit {
+                for (i in 0 until 20000) {
+                    logExecutor.submit {
+                        CLogger.d(
+                            DemoT.DemoT,
+                            "打印日志9，thread_id: [" + Thread.currentThread().id + "]，index：" + i
+                        )
+                    }
+                }
             }
         }
         findViewById<Button>(R.id.btn_enable_printable).setOnClickListener {
@@ -179,6 +181,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        dispatchExecutor.shutdownNow()
+        logExecutor.shutdownNow()
         CLogger.destroy()
         super.onDestroy()
     }

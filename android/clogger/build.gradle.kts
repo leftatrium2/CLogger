@@ -11,7 +11,12 @@ android {
 
     defaultConfig {
         minSdk = 24
-//        consumerProguardFiles "consumer-rules.pro"
+        externalNativeBuild {
+            cmake {
+                cppFlags += ""
+            }
+        }
+        //        consumerProguardFiles "consumer-rules.pro"
     }
 
     buildTypes {
@@ -23,14 +28,20 @@ android {
             )
         }
     }
-    sourceSets {
-        getByName("main") {
-            jniLibs.srcDirs("libs")
-        }
-    }
+//    sourceSets {
+//        getByName("main") {
+//            jniLibs.srcDirs("libs")
+//        }
+//    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+    }
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = "3.22.1"
+        }
     }
 }
 

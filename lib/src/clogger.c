@@ -63,8 +63,14 @@ void clogger_log(const char *src_type, int level, const char *src_tag, const cha
     clogger_ref *ref = clogger_ref_create(type, level, tag, buf, free_log_ref);
     if (ref == NULL)
     {
+        free(buf);
+        free(tag);
+        free(type);
+        va_end(ap);
         return;
     }
+
+    clogger_ref_inc(ref);
 
     switch (level)
     {
@@ -132,5 +138,6 @@ void clogger_log(const char *src_type, int level, const char *src_tag, const cha
         break;
     }
 
+    clogger_ref_dec(ref);
     va_end(ap);
 }

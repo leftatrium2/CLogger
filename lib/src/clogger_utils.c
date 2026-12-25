@@ -14,10 +14,10 @@
 int get_date(int length, char *time_str)
 {
     time_t t;
-    struct tm *curr_tm;
+    struct tm curr_tm;
     time(&t);
-    curr_tm = localtime(&t);
-    snprintf(time_str, length - 1, "%d-%02d-%02d", (1900 + curr_tm->tm_year), (curr_tm->tm_mon + 1), curr_tm->tm_mday);
+    localtime_r(&t, &curr_tm);
+    snprintf(time_str, length - 1, "%d-%02d-%02d", (1900 + curr_tm.tm_year), (curr_tm.tm_mon + 1), curr_tm.tm_mday);
     return 0;
 }
 
@@ -27,16 +27,16 @@ int get_date(int length, char *time_str)
 int get_datetime(int length, char *time_str)
 {
     time_t t;
-    struct tm *curr_tm;
+    struct tm curr_tm;
     t = time(NULL);
-    curr_tm = localtime(&t);
+    localtime_r(&t, &curr_tm);
     snprintf(time_str, length - 1, "%d-%02d-%02d %02d:%02d:%02d:000",
-             (1900 + curr_tm->tm_year),
-             (curr_tm->tm_mon + 1),
-             curr_tm->tm_mday,
-             curr_tm->tm_hour,
-             curr_tm->tm_min,
-             curr_tm->tm_sec);
+             (1900 + curr_tm.tm_year),
+             (curr_tm.tm_mon + 1),
+             curr_tm.tm_mday,
+             curr_tm.tm_hour,
+             curr_tm.tm_min,
+             curr_tm.tm_sec);
     return 0;
 }
 
@@ -55,10 +55,10 @@ int get_faketime(int length, char *time_str)
 int get_date_i(unsigned long *ts)
 {
     time_t t;
-    struct tm *curr_tm;
+    struct tm curr_tm;
     time(&t);
-    curr_tm = localtime(&t);
-    long split = curr_tm->tm_hour * 60 * 60 + curr_tm->tm_min * 60 + curr_tm->tm_sec;
+    localtime_r(&t, &curr_tm);
+    long split = curr_tm.tm_hour * 60 * 60 + curr_tm.tm_min * 60 + curr_tm.tm_sec;
     *ts = (long)t - split;
     return 0;
 }
@@ -89,13 +89,13 @@ long long get_current_time_ms(void)
 long long get_current_time_s(void)
 {
     time_t timep;
-    struct tm *p;
+    struct tm tm_buf;
     time(&timep);
-    p = localtime(&timep);
-    p->tm_hour = 0;
-    p->tm_min = 0;
-    p->tm_sec = 0;
-    timep = mktime(p);
+    localtime_r(&timep, &tm_buf);
+    tm_buf.tm_hour = 0;
+    tm_buf.tm_min = 0;
+    tm_buf.tm_sec = 0;
+    timep = mktime(&tm_buf);
     return timep;
 }
 

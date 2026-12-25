@@ -59,11 +59,13 @@ static void *_thread_savefile_running(void *args)
             if (!_enable)
             {
                 clogger_internal_e("savefile switch to close!");
+                clogger_ref_dec(ref);
                 continue;
             }
             if (_log_file_p == NULL)
             {
                 clogger_internal_e("the log file not init!");
+                clogger_ref_dec(ref);
                 continue;
             }
             char content[_MAX_FILE_LINE_LEN];
@@ -164,8 +166,11 @@ void clogger_savefile_write(int level, const clogger_ref *ref)
 
     if (ref != NULL)
     {
-        clogger_q_post(&q_log_queue, clogger_q_savefile, CLOGGER_Q_EVENT_POST, is_main_thread(), (clogger_ref *)ref, level);
         clogger_ref_inc((clogger_ref *)ref);
+        if (clogger_q_post(&q_log_queue, clogger_q_savefile, CLOGGER_Q_EVENT_POST, is_main_thread(), (clogger_ref *)ref, level) != 0)
+        {
+            clogger_ref_dec((clogger_ref *)ref);
+        }
     }
 }
 

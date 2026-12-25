@@ -2,6 +2,7 @@
 #include <android/looper.h>
 #include <string.h>
 #include <stddef.h>
+#include <unistd.h>
 #include "clogger_const.h"
 #include "clogger_platform.h"
 #include "clogger_android_string.h"
@@ -11,30 +12,7 @@
 
 int is_main_thread(void)
 {
-    JNIEnv *env = snlogger_attach_env();
-    // Thread.currentThread().getId()
-    jclass a_thread_cls = (*env)->FindClass(env, "java/lang/Thread");
-    jmethodID a_currentThread_id = (*env)->GetStaticMethodID(env, a_thread_cls, "currentThread", "()Ljava/lang/Thread;");
-    jobject a_currentThread_obj = (*env)->CallStaticObjectMethod(env, a_thread_cls, a_currentThread_id);
-    jmethodID a_getId_id = (*env)->GetMethodID(env, a_thread_cls, "getId", "()J");
-    jlong a_currentThread_get_id = (*env)->CallLongMethod(env, a_currentThread_obj, a_getId_id);
-    // Looper.getMainLooper().getThread().getId()
-    jclass b_looper_cls = (*env)->FindClass(env, "android/os/Looper");
-    jmethodID b_getMainLooper_id = (*env)->GetStaticMethodID(env, b_looper_cls, "getMainLooper", "()Landroid/os/Looper;");
-    jobject b_getMainLooper_obj = (*env)->CallStaticObjectMethod(env, b_looper_cls, b_getMainLooper_id);
-    jclass b_thread_cls = (*env)->FindClass(env, "java/lang/Thread");
-    jmethodID b_getThread_id = (*env)->GetMethodID(env, b_looper_cls, "getThread", "()Ljava/lang/Thread;");
-    jobject b_getThread_obj = (*env)->CallObjectMethod(env, b_getMainLooper_obj, b_getThread_id);
-    jmethodID b_getId_id = (*env)->GetMethodID(env, b_thread_cls, "getId", "()J");
-    jlong b_getid_obj = (*env)->CallLongMethod(env, b_getThread_obj, b_getId_id);
-    // release
-    (*env)->DeleteLocalRef(env, a_thread_cls);
-    (*env)->DeleteLocalRef(env, a_currentThread_obj);
-    (*env)->DeleteLocalRef(env, b_looper_cls);
-    (*env)->DeleteLocalRef(env, b_getMainLooper_obj);
-    (*env)->DeleteLocalRef(env, b_thread_cls);
-    (*env)->DeleteLocalRef(env, b_getThread_obj);
-    return a_currentThread_get_id == b_getid_obj;
+    return getpid() == gettid();
 }
 
 static jclass g_stat_cls;
@@ -68,7 +46,14 @@ int is_can_write_sdcard(const char *path)
     jstring str_path = clogger_string_to_jstring(env, path);
     if (g_stat_cls == NULL)
     {
-        g_stat_cls = (*env)->FindClass(env, "android/os/StatFs");
+        jclass local_stat_cls = (*env)->FindClass(env, "android/os/StatFs");
+        if (local_stat_cls == NULL)
+        {
+            (*env)->DeleteLocalRef(env, str_path);
+            return 0;
+        }
+        g_stat_cls = (jclass)(*env)->NewGlobalRef(env, local_stat_cls);
+        (*env)->DeleteLocalRef(env, local_stat_cls);
     }
     if (g_stat_construct_id == NULL)
     {

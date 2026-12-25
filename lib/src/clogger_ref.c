@@ -38,9 +38,9 @@ void clogger_ref_dec(clogger_ref *ref)
     if (ref != NULL)
     {
         clogger_mutex_lock(ref->mutex);
-        ref->count--;
+        int count = --ref->count;
         clogger_mutex_unlock(ref->mutex);
-        if (ref->count == 0)
+        if (count == 0)
         {
             ref->free(ref);
         }

@@ -190,6 +190,7 @@ static void *_thread_logan_running(void *args)
             if (!_enable)
             {
                 clogger_internal_e("write logan log is closed!");
+                clogger_ref_dec(ref);
                 continue;
             }
             char content[_MAX_LOGAN_FILE_LINE_LEN];
@@ -214,7 +215,7 @@ static void *_thread_logan_running(void *args)
             clogger_internal_e("_thread_logan_running content:%s", content);
             clogger_internal_e("_thread_logan_running curr_ts:%ld", curr_ts);
 
-            _do_write_logan_file(ref->type, content, curr_ts, (long)pthread_self, is_main);
+            _do_write_logan_file(ref->type, content, curr_ts, (long)pthread_self(), is_main);
             clogger_ref_dec(ref);
         }
     }
@@ -226,8 +227,11 @@ void clogger_logan_write(int level, const clogger_ref *ref)
 
     if (ref != NULL)
     {
-        clogger_q_post(&q_log_queue, clogger_q_logan, CLOGGER_Q_EVENT_POST, is_main_thread(), (clogger_ref *)ref, level);
         clogger_ref_inc((clogger_ref *)ref);
+        if (clogger_q_post(&q_log_queue, clogger_q_logan, CLOGGER_Q_EVENT_POST, is_main_thread(), (clogger_ref *)ref, level) != 0)
+        {
+            clogger_ref_dec((clogger_ref *)ref);
+        }
     }
 }
 
