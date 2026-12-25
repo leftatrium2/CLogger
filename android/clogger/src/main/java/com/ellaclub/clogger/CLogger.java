@@ -35,6 +35,9 @@ public class CLogger {
 
     public static void setPrintable(boolean isPrintable) {
         CLogger.isPrintable = isPrintable;
+        if (CLogger.printLog != null) {
+            CLogger.printLog.setEnable(isPrintable);
+        }
     }
 
     public static void setSaveToDisk(boolean isSaveFile) {
@@ -45,7 +48,7 @@ public class CLogger {
     }
 
     public static void setLogan(boolean isLogan) {
-        CLogger.isLogan = isSaveFile;
+        CLogger.isLogan = isLogan;
         if (CLogger.loganLog != null) {
             CLogger.loganLog.setEnable(isLogan);
         }
@@ -65,7 +68,13 @@ public class CLogger {
             Log.e("CLOGGER", "saveFilePath is null or saveFilePath is not exists!");
             saveFilePath = LocalLogUtils.getSaveFileLogDirectory(context);
         }
-        if (isSaveFile) {
+        if (saveFilePath == null && context != null) {
+            saveFilePath = new File(context.getFilesDir(), ".log");
+        }
+        if (saveFilePath != null && !saveFilePath.exists()) {
+            saveFilePath.mkdirs();
+        }
+        if (isSaveFile && saveFilePath != null) {
             savefileLog = new SavefileLogImpl();
             savefileLog.setEnable(true);
             addLogImpl(savefileLog);
@@ -75,19 +84,28 @@ public class CLogger {
         File loganCache = config.getLoganCache();
         if (loganCache == null || !loganCache.exists()) {
             Log.e("CLOGGER", "loganFilePath is null or loganFilePath is not exists!");
-            loganCache = context.getFilesDir().getAbsoluteFile();
+            loganCache = context != null ? context.getFilesDir().getAbsoluteFile() : null;
+        }
+        if (loganCache != null && !loganCache.exists()) {
+            loganCache.mkdirs();
         }
         File loganDir = config.getLoganDir();
         if (loganDir == null || !loganDir.exists()) {
             Log.e("CLOGGER", "loganDir is null or loganFilePath is not exists!");
             loganDir = LocalLogUtils.getLoganDirectory(context);
         }
+        if (loganDir == null && context != null) {
+            loganDir = new File(context.getFilesDir(), "clogger");
+        }
+        if (loganDir != null && !loganDir.exists()) {
+            loganDir.mkdirs();
+        }
         int maxFile = config.getLoganMaxFile();
         int maxDay = config.getLoganMaxDay();
         setIsMethodInfo(config.ismethodinfo());
         boolean isDebug = config.getLoganIsDebug();
         boolean loganUseFakeTime = config.loganUseFakeTime();
-        if (isLogan) {
+        if (isLogan && loganCache != null && loganDir != null) {
             loganLog = new LoganLogImpl();
             loganLog.setEnable(true);
             addLogImpl(loganLog);
@@ -385,11 +403,13 @@ public class CLogger {
             if (cLoggerInstanceList == null || cLoggerInstanceList.isEmpty()) {
                 return;
             }
-            for (ICLogger log : cLoggerInstanceList) {
-                if (log == null || !log.enable()) {
-                    continue;
+            synchronized (cLoggerInstanceList) {
+                for (ICLogger log : cLoggerInstanceList) {
+                    if (log == null || !log.enable()) {
+                        continue;
+                    }
+                    logExecute.execute(log, tag, tr, content, info);
                 }
-                logExecute.execute(log, tag, tr, content, info);
             }
         } catch (Exception e) {
             e.printStackTrace();

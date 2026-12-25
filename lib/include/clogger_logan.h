@@ -11,7 +11,7 @@ typedef struct _clogger_logan_config
     char cache_path[_MAX_FILE_PATH_SIZE]; // logan cache路径，android默认：getFilesDir().getAbsoluteFile()
     char path[_MAX_FILE_PATH_SIZE];       // logan file路径，android默认：/sdcard/Android/[app]
     int max_file;                         // 一天中最大保存的文件大小，比如：11M
-    int max_day;                          // 最大保留的天数，单位：毫秒
+    long long max_day;                    // 最大保留的天数，单位：毫秒
     int debug;                            // 是否是debug
     int faketime;                         // 是否使用faketime
     int thread_id;                        // 线程id

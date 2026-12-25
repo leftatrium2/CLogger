@@ -10,9 +10,9 @@ import com.ellaclub.clogger.utils.LogType
 import java.util.concurrent.Executors
 
 class MainActivity : AppCompatActivity() {
-    private var isEnablePrintable: Boolean = false
-    private var isEnableSavefile: Boolean = false
-    private var isenableLogan: Boolean = false
+    private var isEnablePrintable: Boolean = true
+    private var isEnableSavefile: Boolean = true
+    private var isenableLogan: Boolean = true
     private val logExecutor = Executors.newFixedThreadPool(10)
     private val dispatchExecutor = Executors.newSingleThreadExecutor()
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -183,7 +183,6 @@ class MainActivity : AppCompatActivity() {
     override fun onDestroy() {
         dispatchExecutor.shutdownNow()
         logExecutor.shutdownNow()
-        CLogger.destroy()
         super.onDestroy()
     }
 }

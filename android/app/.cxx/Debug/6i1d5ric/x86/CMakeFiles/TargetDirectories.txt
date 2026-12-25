@@ -1,3 +1,0 @@
-/Users/sunxiao5/myworks/android/CLogger/android/app/.cxx/Debug/6i1d5ric/x86/CMakeFiles/app.dir
-/Users/sunxiao5/myworks/android/CLogger/android/app/.cxx/Debug/6i1d5ric/x86/CMakeFiles/edit_cache.dir
-/Users/sunxiao5/myworks/android/CLogger/android/app/.cxx/Debug/6i1d5ric/x86/CMakeFiles/rebuild_cache.dir

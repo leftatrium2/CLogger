@@ -127,9 +127,9 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
         ${LIB_DIR}/3rd/mbedtls/include
 )
 
+# 如需开启 C 层内部调试日志，可临时补充 DEBUG 宏
 target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE
         ANDROID
-        DEBUG
 )
 
 target_link_options(${CMAKE_PROJECT_NAME} PRIVATE

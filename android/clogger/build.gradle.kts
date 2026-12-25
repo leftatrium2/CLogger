@@ -5,12 +5,14 @@ plugins {
 
 android {
     namespace = "com.ellaclub.clogger"
+    ndkVersion = "28.2.13676358"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
         minSdk = 24
+        consumerProguardFiles("consumer-rules.pro")
         externalNativeBuild {
             cmake {
                 cppFlags += ""
@@ -19,7 +21,6 @@ android {
         ndk {
             abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
         }
-        //        consumerProguardFiles "consumer-rules.pro"
     }
 
     buildTypes {

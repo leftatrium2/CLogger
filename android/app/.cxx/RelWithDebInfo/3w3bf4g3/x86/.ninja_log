@@ -1,4 +1,0 @@
-# ninja log v5
-0	34	1798172030683799890	CMakeFiles/app.dir/my_jni_util.c.o	2ade83623405dd05
-0	44	1798172030693784294	CMakeFiles/app.dir/my_jni.c.o	c47ac8d3c68eef8a
-45	86	1798172030734694911	/Users/sunxiao5/myworks/android/CLogger/android/app/build/intermediates/cxx/RelWithDebInfo/3w3bf4g3/obj/x86/libapp.so	361f9caef1574b66

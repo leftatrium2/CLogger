@@ -40,8 +40,9 @@ static void *_thread_savefile_running(void *args)
             {
                 clogger_internal_e("clogger_savefile_destroy fclose");
                 fclose(_log_file_p);
+                _log_file_p = NULL;
             }
-            clogger_q_destroy(&q_log_queue);
+            clogger_q_clear(&q_log_queue, clogger_q_savefile);
             break;
         }
         else if (msg == CLOGGER_Q_EVENT_ENABLE_FALSE)
@@ -98,14 +99,14 @@ static void _init_file_path(const char *dir_path)
     char full_path[_MAX_FILE_PATH_LEN];
     memset(&full_path, 0, _MAX_FILE_PATH_LEN);
 
-    char curr_time_str[12];
-    memset(curr_time_str, 0, 12);
-    int ret = get_datetime(12, curr_time_str);
+    char curr_time_str[16];
+    memset(curr_time_str, 0, sizeof(curr_time_str));
+    int ret = get_date(sizeof(curr_time_str), curr_time_str);
     if (!ret)
     {
         snprintf(full_path, _MAX_FILE_PATH_LEN, "%s/log_%s.log", dir_path, curr_time_str);
     }
-    _log_file_p = fopen(full_path, "at+,ccs=UTF-8");
+    _log_file_p = fopen(full_path, "a+");
     if (_log_file_p == NULL)
     {
         clogger_internal_e("cant open file: %s\n", full_path);
@@ -134,7 +135,10 @@ void clogger_savefile_destroy(void)
     clogger_internal_e("clogger_savefile_destroy");
     if (_is_inited)
     {
+        _is_inited = 0;
+        _enable = 0;
         clogger_q_post(&q_log_queue, clogger_q_savefile, CLOGGER_Q_EVENT_CLOSE, is_main_thread(), NULL, 0);
+        pthread_join(_p_savefile_id, NULL);
     }
 }
 

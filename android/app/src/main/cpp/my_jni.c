@@ -4,7 +4,6 @@
 #include <unistd.h>
 #include <dlfcn.h>
 #include "clogger.h"
-#include "my_jni_util.h"
 
 #ifdef __cplusplus
 extern "C"

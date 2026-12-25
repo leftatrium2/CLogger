@@ -290,4 +290,5 @@ void JNI_OnUnload(JavaVM *vm, void *reserved)
 {
     clogger_savefile_destroy();
     clogger_logan_destroy();
+    clogger_q_destroy(&q_log_queue);
 }

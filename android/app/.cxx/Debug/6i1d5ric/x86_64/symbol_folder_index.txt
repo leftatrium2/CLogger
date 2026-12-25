@@ -1,1 +1,0 @@
-/Users/sunxiao5/myworks/android/CLogger/android/app/build/intermediates/cxx/Debug/6i1d5ric/obj/x86_64

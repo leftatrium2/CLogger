@@ -6,6 +6,7 @@ plugins {
 
 android {
     namespace = "com.ellaclub.clogger_demo"
+    ndkVersion = "28.2.13676358"
     compileSdk {
         version = release(37)
     }
@@ -56,9 +57,7 @@ android {
 }
 
 dependencies {
-    implementation(fileTree("libs") { include("*.jar") })
     implementation(libs.androidx.appcompat.v171)
-    implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.5.31")
     implementation(project(":clogger"))
 }
 

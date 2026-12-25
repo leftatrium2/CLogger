@@ -78,6 +78,10 @@ void clogger_q_clear(clogger_queue *ipc_msg_q, clogger_q_name_e_ fd)
         q_head->node_nr--;
         msg_node = (clogger_q_node_t_ *)list_entry(poped_item, clogger_q_node_t_, list);
         clogger_internal_e("skipping msg %ld,fd = %d\n", msg_node->msg, fd);
+        if (msg_node->ref != NULL)
+        {
+            clogger_ref_dec((clogger_ref *)msg_node->ref);
+        }
         free(msg_node);
     }
     clogger_mutex_unlock(q_head->mutex);

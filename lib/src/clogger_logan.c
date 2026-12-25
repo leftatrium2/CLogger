@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <pthread.h>
 #include <unistd.h>
 #include <dirent.h>
@@ -35,7 +36,7 @@ static int _is_inited;
  *
  * @param date_time 有效时间，单位：秒
  */
-static void _delete_expired_file(const unsigned long date_time)
+static void _delete_expired_file(const long long date_time)
 {
     DIR *dir = NULL;
     if (access(_logan_config.path, F_OK))
@@ -50,22 +51,21 @@ static void _delete_expired_file(const unsigned long date_time)
         return;
     }
     struct dirent *ptr;
-    char delim[] = ".";
     char full_file_path[_MAX_FILE_PATH_SIZE];
     while ((ptr = readdir(dir)) != NULL)
     {
-        char *file_name = ptr->d_name;
+        const char *file_name = ptr->d_name;
         if (file_name == NULL || strlen(file_name) == 0)
         {
             continue;
         }
 
-        const char *pre_str = strtok(file_name, delim);
-        if (pre_str == NULL || strlen(pre_str) == 0)
+        char *endptr = NULL;
+        long long long_item = strtoll(file_name, &endptr, 10);
+        if (endptr == file_name || (*endptr != '\0' && *endptr != '.'))
         {
             continue;
         }
-        long long long_item = atoll(pre_str);
         if (long_item <= date_time)
         {
             memset(full_file_path, 0, _MAX_FILE_PATH_SIZE);
@@ -74,7 +74,6 @@ static void _delete_expired_file(const unsigned long date_time)
         }
     }
 
-DELETE_EXPIRED_ERROR:
     if (dir != NULL)
     {
         closedir(dir);
@@ -107,7 +106,7 @@ static void _do_write_logan_file(const char *type, const char *content, long lon
     {
         current_time = get_current_time_ms();
         _current_day = current_time;
-        long delete_time = current_time - _logan_config.max_day;
+        long long delete_time = current_time - _logan_config.max_day;
         _delete_expired_file(delete_time);
         char new_file_path[_MAX_64_BIT_SIZE];
         memset(&new_file_path, 0, _MAX_64_BIT_SIZE);
@@ -158,7 +157,7 @@ static void *_thread_logan_running(void *args)
     clogger_ref *ref;
     int is_main = 0;
     int level = -1;
-    int msg = -1;
+    unsigned int msg = 0;
     while (1)
     {
         ret = clogger_q_wait(&q_log_queue, clogger_q_logan, &msg, &is_main, &ref, &level);
@@ -169,10 +168,10 @@ static void *_thread_logan_running(void *args)
         }
         if (msg == CLOGGER_Q_EVENT_CLOSE)
         {
-            // 收到close信号，关闭线程，并且处理一些资源问题
+            // 收到close信号，关闭线程，清理本模块队列资源
             clogger_logan_flush();
             _is_clogan_open = 0;
-            clogger_q_destroy(&q_log_queue);
+            clogger_q_clear(&q_log_queue, clogger_q_logan);
             break;
         }
         else if (msg == CLOGGER_Q_EVENT_ENABLE_TRUE)
@@ -269,7 +268,7 @@ void clogger_logan_init(const char *cache_path, const char *dir_path, int max_fi
     snprintf(_logan_config.cache_path, _MAX_FILE_PATH_SIZE, "%s", cache_path);
     snprintf(_logan_config.path, _MAX_FILE_PATH_SIZE, "%s", dir_path);
     _logan_config.max_file = max_file;
-    _logan_config.max_day = max_day * 86400000L;
+    _logan_config.max_day = ((long long)max_day) * 86400000LL;
     _logan_config.debug = debug;
     _logan_config.faketime = use_faketime;
     _current_day = 0;
@@ -285,7 +284,13 @@ void clogger_logan_init(const char *cache_path, const char *dir_path, int max_fi
 void clogger_logan_destroy(void)
 {
     clogger_internal_e("clogger_logan_destroy");
-    clogger_q_post(&q_log_queue, clogger_q_logan, CLOGGER_Q_EVENT_CLOSE, is_main_thread(), NULL, 0);
+    if (_is_inited)
+    {
+        _is_inited = 0;
+        _enable = 0;
+        clogger_q_post(&q_log_queue, clogger_q_logan, CLOGGER_Q_EVENT_CLOSE, is_main_thread(), NULL, 0);
+        pthread_join(_p_logan_id, NULL);
+    }
 }
 
 void clogger_logan_flush(void)

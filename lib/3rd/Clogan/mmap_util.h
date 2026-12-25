@@ -33,11 +33,11 @@
 #endif
 
 #ifndef LOGAN_MMAP_LENGTH
-#define LOGAN_MMAP_LENGTH 150 * 1024 //150k
+#define LOGAN_MMAP_LENGTH 160 * 1024 // 160k (10 * 16KB page aligned)
 #endif
 
 #ifndef LOGAN_MEMORY_LENGTH
-#define LOGAN_MEMORY_LENGTH 150 * 1024 //150k
+#define LOGAN_MEMORY_LENGTH 160 * 1024 // 160k (10 * 16KB page aligned)
 #endif
 
 #ifndef CLOGAN_MMAP_UTIL_H
