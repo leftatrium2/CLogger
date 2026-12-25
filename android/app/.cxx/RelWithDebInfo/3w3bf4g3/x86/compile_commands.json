@@ -1,0 +1,12 @@
+[
+{
+  "directory": "/Users/sunxiao5/myworks/android/CLogger/android/app/.cxx/RelWithDebInfo/3w3bf4g3/x86",
+  "command": "/Users/sunxiao5/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang --target=i686-none-linux-android24 --sysroot=/Users/sunxiao5/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/sysroot -Dapp_EXPORTS -I/Users/sunxiao5/myworks/android/CLogger/android/app/src/main/cpp -I/Users/sunxiao5/myworks/android/CLogger/android/app/src/main/cpp/../../../../../lib/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O2 -g -DNDEBUG -fPIC -Wno-error=implicit-function-declaration -std=gnu99 -o CMakeFiles/app.dir/my_jni.c.o -c /Users/sunxiao5/myworks/android/CLogger/android/app/src/main/cpp/my_jni.c",
+  "file": "/Users/sunxiao5/myworks/android/CLogger/android/app/src/main/cpp/my_jni.c"
+},
+{
+  "directory": "/Users/sunxiao5/myworks/android/CLogger/android/app/.cxx/RelWithDebInfo/3w3bf4g3/x86",
+  "command": "/Users/sunxiao5/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang --target=i686-none-linux-android24 --sysroot=/Users/sunxiao5/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/sysroot -Dapp_EXPORTS -I/Users/sunxiao5/myworks/android/CLogger/android/app/src/main/cpp -I/Users/sunxiao5/myworks/android/CLogger/android/app/src/main/cpp/../../../../../lib/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O2 -g -DNDEBUG -fPIC -Wno-error=implicit-function-declaration -std=gnu99 -o CMakeFiles/app.dir/my_jni_util.c.o -c /Users/sunxiao5/myworks/android/CLogger/android/app/src/main/cpp/my_jni_util.c",
+  "file": "/Users/sunxiao5/myworks/android/CLogger/android/app/src/main/cpp/my_jni_util.c"
+}
+]

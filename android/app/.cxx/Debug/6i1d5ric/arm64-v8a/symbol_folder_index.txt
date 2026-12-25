@@ -1,0 +1,1 @@
+/Users/sunxiao5/myworks/android/CLogger/android/app/build/intermediates/cxx/Debug/6i1d5ric/obj/arm64-v8a

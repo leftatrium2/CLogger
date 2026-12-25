@@ -132,6 +132,10 @@ target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE
         DEBUG
 )
 
+target_link_options(${CMAKE_PROJECT_NAME} PRIVATE
+        "-Wl,-z,max-page-size=16384"
+)
+
 target_compile_options(${CMAKE_PROJECT_NAME} PRIVATE
         $<$<COMPILE_LANGUAGE:C>:-Wno-error=implicit-function-declaration>
 )

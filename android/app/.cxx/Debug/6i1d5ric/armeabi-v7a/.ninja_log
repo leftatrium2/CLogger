@@ -1,0 +1,9 @@
+# ninja log v5
+0	36	1798171611088932030	CMakeFiles/app.dir/Users/sunxiao5/myworks/android/CLogger/android/app/jni/my_jni.c.o	eca90b4543b887bf
+36	75	1798171611127182932	/Users/sunxiao5/myworks/android/CLogger/android/app/build/intermediates/cxx/Debug/6i1d5ric/obj/armeabi-v7a/libapp.so	5a3ff2fb8b5aec77
+1	28	1798171611081299883	CMakeFiles/app.dir/Users/sunxiao5/myworks/android/CLogger/android/app/jni/my_jni_util.c.o	53e34fce88f5d272
+0	27	1798171891664138981	CMakeFiles/app.dir/my_jni_util.c.o	46f293bc1f63a950
+0	34	1798171891670736750	CMakeFiles/app.dir/my_jni.c.o	5d545b0a283db752
+34	72	1798171891707888732	/Users/sunxiao5/myworks/android/CLogger/android/app/build/intermediates/cxx/Debug/6i1d5ric/obj/armeabi-v7a/libapp.so	b306b363c9edf9e0
+0	37	1798172190502071567	CMakeFiles/app.dir/my_jni.c.o	5d545b0a283db752
+37	78	1798172190541610746	/Users/sunxiao5/myworks/android/CLogger/android/app/build/intermediates/cxx/Debug/6i1d5ric/obj/armeabi-v7a/libapp.so	b306b363c9edf9e0
