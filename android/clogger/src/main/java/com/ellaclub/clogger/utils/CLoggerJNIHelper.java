@@ -5,7 +5,7 @@ import android.util.Log;
 
 public class CLoggerJNIHelper {
 
-    public static native void nativeCLoggerLoganInit(String cachePath, String dirPath, int maxFile, int maxDay, boolean isDebug, boolean loganUseFakeTime);
+    public static native void nativeCLoggerLoganInit(String cachePath, String dirPath, int maxFile, int maxDay, boolean isDebug, boolean loganUseFakeTime, String encryptKey16, String encryptIv16);
 
     public static native void nativeCLoggerSaveFileInit(String path);
 
@@ -46,7 +46,11 @@ public class CLoggerJNIHelper {
     }
 
     public static void logLoganInit(String cachePath, String dirPath, int maxFile, int maxDay, boolean isDebug, boolean loganUseFakeTime) {
-        CLoggerJNIHelper.nativeCLoggerLoganInit(cachePath, dirPath, maxFile, maxDay, isDebug, loganUseFakeTime);
+        CLoggerJNIHelper.nativeCLoggerLoganInit(cachePath, dirPath, maxFile, maxDay, isDebug, loganUseFakeTime, null, null);
+    }
+
+    public static void logLoganInit(String cachePath, String dirPath, int maxFile, int maxDay, boolean isDebug, boolean loganUseFakeTime, String encryptKey16, String encryptIv16) {
+        CLoggerJNIHelper.nativeCLoggerLoganInit(cachePath, dirPath, maxFile, maxDay, isDebug, loganUseFakeTime, encryptKey16, encryptIv16);
     }
 
     public static void logSaveFileInit(String path) {

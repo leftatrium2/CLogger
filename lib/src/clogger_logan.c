@@ -240,7 +240,7 @@ static void _clogger_clogan_init(void)
     {
         return;
     }
-    int ret = clogan_init(_logan_config.cache_path, _logan_config.path, _logan_config.max_file, ENCRYPT_KEY16, ENCRYPT_IV16);
+    int ret = clogan_init(_logan_config.cache_path, _logan_config.path, _logan_config.max_file, _logan_config.encrypt_key16, _logan_config.encrypt_iv16);
     if (ret != CLOGAN_INIT_SUCCESS_MMAP && ret != CLOGAN_INIT_SUCCESS_MEMORY)
     {
         goto err;
@@ -252,7 +252,7 @@ err:
     return;
 }
 
-void clogger_logan_init(const char *cache_path, const char *dir_path, int max_file, int max_day, int debug, int use_faketime)
+void clogger_logan_init_with_key(const char *cache_path, const char *dir_path, int max_file, int max_day, int debug, int use_faketime, const char *encrypt_key16, const char *encrypt_iv16)
 {
     _is_inited = 0;
     _enable = 0;
@@ -271,6 +271,12 @@ void clogger_logan_init(const char *cache_path, const char *dir_path, int max_fi
     _logan_config.max_day = ((long long)max_day) * 86400000LL;
     _logan_config.debug = debug;
     _logan_config.faketime = use_faketime;
+    const char *key = (encrypt_key16 != NULL && strlen(encrypt_key16) == 16) ? encrypt_key16 : ENCRYPT_KEY16;
+    const char *iv = (encrypt_iv16 != NULL && strlen(encrypt_iv16) == 16) ? encrypt_iv16 : ENCRYPT_IV16;
+    memcpy(_logan_config.encrypt_key16, key, 16);
+    _logan_config.encrypt_key16[16] = '\0';
+    memcpy(_logan_config.encrypt_iv16, iv, 16);
+    _logan_config.encrypt_iv16[16] = '\0';
     _current_day = 0;
     _last_time = 0;
     _is_sdcard_can_write = 0;
@@ -279,6 +285,11 @@ void clogger_logan_init(const char *cache_path, const char *dir_path, int max_fi
     pthread_create(&_p_logan_id, NULL, _thread_logan_running, NULL);
     _is_inited = 1;
     _enable = 1;
+}
+
+void clogger_logan_init(const char *cache_path, const char *dir_path, int max_file, int max_day, int debug, int use_faketime)
+{
+    clogger_logan_init_with_key(cache_path, dir_path, max_file, max_day, debug, use_faketime, ENCRYPT_KEY16, ENCRYPT_IV16);
 }
 
 void clogger_logan_destroy(void)

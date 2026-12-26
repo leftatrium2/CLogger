@@ -109,7 +109,16 @@ public class CLogger {
             loganLog = new LoganLogImpl();
             loganLog.setEnable(true);
             addLogImpl(loganLog);
-            CLoggerJNIHelper.logLoganInit(loganCache.getAbsolutePath(), loganDir.getAbsolutePath(), maxFile, maxDay, isDebug, loganUseFakeTime);
+            CLoggerJNIHelper.logLoganInit(
+                    loganCache.getAbsolutePath(),
+                    loganDir.getAbsolutePath(),
+                    maxFile,
+                    maxDay,
+                    isDebug,
+                    loganUseFakeTime,
+                    config.getLoganEncryptKey16(),
+                    config.getLoganEncryptIv16()
+            );
         }
         isPrintable = config.isPrintable();
         if (isPrintable) {

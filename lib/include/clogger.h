@@ -39,9 +39,15 @@ extern clogger_callback callback_list[LOG_CALLBACK_NUM];
 extern int callback_list_num;
 extern clogger_queue q_log_queue;
 
+#if defined(__GNUC__) || defined(__clang__)
+#define CLOGGER_API __attribute__((visibility("default")))
+#else
+#define CLOGGER_API
+#endif
+
 void free_log_ref(clogger_ref *ref);
 void clogger_init(void);
-void clogger_log(const char *src_type, int level, const char *src_tag, const char *fmt, ...);
+CLOGGER_API void clogger_log(const char *src_type, int level, const char *src_tag, const char *fmt, ...);
 
 #ifdef _cplusplus
 }

@@ -1,6 +1,8 @@
 pluginManagement {
     repositories {
         maven { url = uri("https://mirrors.huaweicloud.com/repository/maven/") }
+        gradlePluginPortal()
+        mavenCentral()
     }
     resolutionStrategy {
         eachPlugin {
@@ -16,7 +18,8 @@ dependencyResolutionManagement {
     repositories {
         maven { url = uri("https://mirrors.huaweicloud.com/repository/maven/") }
         maven { url = uri("https://www.jitpack.io") }
-//        maven { url = uri("https://repo.eclipse.org/content/repositories/paho-snapshots/") }
+        gradlePluginPortal()
+        mavenCentral()
     }
 }
 

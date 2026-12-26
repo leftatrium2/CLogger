@@ -41,7 +41,7 @@ void clogger_init(void)
  * @param fmt 日志format
  * @param ...
  */
-void clogger_log(const char *src_type, int level, const char *src_tag, const char *fmt, ...)
+CLOGGER_API void clogger_log(const char *src_type, int level, const char *src_tag, const char *fmt, ...)
 {
     va_list ap;
     va_start(ap, fmt);

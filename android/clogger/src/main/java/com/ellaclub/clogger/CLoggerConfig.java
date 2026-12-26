@@ -14,6 +14,8 @@ public class CLoggerConfig {
     private boolean loganIsDebug;
     private boolean printable;
     private boolean ismethodinfo;
+    private String loganEncryptKey16;
+    private String loganEncryptIv16;
 
     private CLoggerConfig(Builder builder) {
         this.saveToDisk = builder.saveToDisk;
@@ -27,6 +29,8 @@ public class CLoggerConfig {
         this.loganIsDebug = builder.loganIsDebug;
         this.ismethodinfo = builder.ismethodinfo;
         this.loganUseFakeTime = builder.loganUseFakeTime;
+        this.loganEncryptKey16 = builder.loganEncryptKey16;
+        this.loganEncryptIv16 = builder.loganEncryptIv16;
     }
 
     public static Builder builder() {
@@ -77,6 +81,14 @@ public class CLoggerConfig {
         return ismethodinfo;
     }
 
+    public String getLoganEncryptKey16() {
+        return loganEncryptKey16;
+    }
+
+    public String getLoganEncryptIv16() {
+        return loganEncryptIv16;
+    }
+
     public static class Builder {
         //在debug以及测试环境中，存到外存，默认不存
         private boolean saveToDisk = false;
@@ -92,6 +104,8 @@ public class CLoggerConfig {
         private boolean loganIsDebug = false; //默认关闭debug
         private boolean ismethodinfo = false; //默认关闭method
         private boolean loganUseFakeTime = false; //默认关闭faketime
+        private String loganEncryptKey16 = "0123456789012345";
+        private String loganEncryptIv16 = "0123456789012345";
 
         public Builder loganUseFakeTime(boolean loganUseFakeTime) {
             this.loganUseFakeTime = loganUseFakeTime;
@@ -145,6 +159,22 @@ public class CLoggerConfig {
 
         public Builder ismethodinfo(boolean ismethodinfo) {
             this.ismethodinfo = ismethodinfo;
+            return this;
+        }
+
+        public Builder loganEncryptKey16(String encryptKey16) {
+            if (encryptKey16 == null || encryptKey16.length() != 16) {
+                throw new IllegalArgumentException("loganEncryptKey16 must be 16 characters");
+            }
+            this.loganEncryptKey16 = encryptKey16;
+            return this;
+        }
+
+        public Builder loganEncryptIv16(String encryptIv16) {
+            if (encryptIv16 == null || encryptIv16.length() != 16) {
+                throw new IllegalArgumentException("loganEncryptIv16 must be 16 characters");
+            }
+            this.loganEncryptIv16 = encryptIv16;
             return this;
         }
 

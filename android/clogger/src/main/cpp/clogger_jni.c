@@ -39,13 +39,15 @@ clogger_ref *create_logan_ref(const char *type, int level, const char *tag, cons
     return clogger_ref_create(type_copy, level, tag_copy, log_copy, free_log_ref);
 }
 
-static void jni_clogger_logan_init(JNIEnv *env, jobject thiz, jstring cachePath, jstring dirPath, jint maxFile, jint maxDay, jboolean isDebug, jboolean loganUseFakeTime)
+static void jni_clogger_logan_init(JNIEnv *env, jobject thiz, jstring cachePath, jstring dirPath, jint maxFile, jint maxDay, jboolean isDebug, jboolean loganUseFakeTime, jstring encryptKey16, jstring encryptIv16)
 {
     clogger_internal_e("jni_clogger_logan_init start...\n");
     const char *c_logan_cache_path = (*env)->GetStringUTFChars(env, cachePath, 0);
     clogger_internal_e("jni_clogger_logan_init cache path: %s\n", c_logan_cache_path);
     const char *c_logan_dir_path = (*env)->GetStringUTFChars(env, dirPath, 0);
     clogger_internal_e("jni_clogger_logan_init file path: %s\n", c_logan_dir_path);
+    const char *c_encrypt_key = encryptKey16 != NULL ? (*env)->GetStringUTFChars(env, encryptKey16, 0) : NULL;
+    const char *c_encrypt_iv = encryptIv16 != NULL ? (*env)->GetStringUTFChars(env, encryptIv16, 0) : NULL;
     int max_file = (int)maxFile;
     clogger_internal_e("jni_clogger_logan_init maxFile: %d\n", max_file);
     int max_day = (int)maxDay;
@@ -54,7 +56,15 @@ static void jni_clogger_logan_init(JNIEnv *env, jobject thiz, jstring cachePath,
     clogger_internal_e("jni_clogger_logan_init is_debug: %d\n", is_debug);
     int use_faketime = loganUseFakeTime == JNI_TRUE ? 1 : 0;
     clogger_internal_e("jni_clogger_logan_init use_faketime: %d\n", use_faketime);
-    clogger_logan_init(c_logan_cache_path, c_logan_dir_path, max_file, max_day, is_debug, use_faketime);
+    clogger_logan_init_with_key(c_logan_cache_path, c_logan_dir_path, max_file, max_day, is_debug, use_faketime, c_encrypt_key, c_encrypt_iv);
+    if (c_encrypt_key != NULL)
+    {
+        (*env)->ReleaseStringUTFChars(env, encryptKey16, c_encrypt_key);
+    }
+    if (c_encrypt_iv != NULL)
+    {
+        (*env)->ReleaseStringUTFChars(env, encryptIv16, c_encrypt_iv);
+    }
     (*env)->ReleaseStringUTFChars(env, cachePath, c_logan_cache_path);
     (*env)->ReleaseStringUTFChars(env, dirPath, c_logan_dir_path);
 }
@@ -221,7 +231,7 @@ static void jni_logan_enable(JNIEnv *env, jobject thiz, jboolean enable)
 static JNINativeMethod methods_clogger[] = {
     {"nativeCLoggerLoganDestroy", "()V", (void *)jni_clogger_logan_destroy},
     {"nativeCLoggerFileDestroy", "()V", (void *)jni_clogger_savefile_destroy},
-    {"nativeCLoggerLoganInit", "(Ljava/lang/String;Ljava/lang/String;IIZZ)V", (void *)jni_clogger_logan_init},
+    {"nativeCLoggerLoganInit", "(Ljava/lang/String;Ljava/lang/String;IIZZLjava/lang/String;Ljava/lang/String;)V", (void *)jni_clogger_logan_init},
     {"nativeCLoggerSaveFileInit", "(Ljava/lang/String;)V", (void *)jni_clogger_savefile_init},
     {"nativeCLoggerPrintInit", "()V", (void *)jni_clogger_print_init},
     {"nativeLoganFlush", "()V", (void *)jni_logan_flush},
@@ -254,7 +264,7 @@ JNIEnv *snlogger_attach_env()
     return env;
 }
 
-jint JNI_OnLoad(JavaVM *vm, void *reserved)
+JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM *vm, void *reserved)
 {
     int ret = 0;
     JNIEnv *env;
@@ -286,7 +296,7 @@ ON_LOAD_ERROR:
     return JNI_ERR;
 }
 
-void JNI_OnUnload(JavaVM *vm, void *reserved)
+JNIEXPORT void JNICALL JNI_OnUnload(JavaVM *vm, void *reserved)
 {
     clogger_savefile_destroy();
     clogger_logan_destroy();
