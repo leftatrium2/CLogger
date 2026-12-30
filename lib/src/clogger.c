@@ -10,14 +10,13 @@ clogger_callback callback_list[LOG_CALLBACK_NUM];
 int callback_list_num;
 clogger_queue q_log_queue;
 
-void free_log_ref(clogger_ref *ref)
-{
+void free_log_ref(clogger_ref *ref) {
     clogger_internal_e("free now, tag: %s, log: %s", ref->tag, ref->log);
-    free((char *)ref->type);
+    free((char *) ref->type);
     ref->type = NULL;
-    free((char *)ref->tag);
+    free((char *) ref->tag);
     ref->tag = NULL;
-    free((char *)ref->log);
+    free((char *) ref->log);
     ref->log = NULL;
     clogger_mutex_destroy(ref->mutex);
     ref->mutex = NULL;
@@ -25,8 +24,7 @@ void free_log_ref(clogger_ref *ref)
     ref = NULL;
 }
 
-void clogger_init(void)
-{
+void clogger_init(void) {
     clogger_q_create(&q_log_queue);
     memset(callback_list, 0, sizeof(clogger_callback) * LOG_CALLBACK_NUM);
     callback_list_num = 0;
@@ -41,8 +39,8 @@ void clogger_init(void)
  * @param fmt 日志format
  * @param ...
  */
-CLOGGER_API void clogger_log(const char *src_type, int level, const char *src_tag, const char *fmt, ...)
-{
+CLOGGER_API void
+clogger_log(const char *src_type, int level, const char *src_tag, const char *fmt, ...) {
     va_list ap;
     va_start(ap, fmt);
 
@@ -61,8 +59,7 @@ CLOGGER_API void clogger_log(const char *src_type, int level, const char *src_ta
     strcpy(type, src_type);
 
     clogger_ref *ref = clogger_ref_create(type, level, tag, buf, free_log_ref);
-    if (ref == NULL)
-    {
+    if (ref == NULL) {
         free(buf);
         free(tag);
         free(type);
@@ -72,72 +69,89 @@ CLOGGER_API void clogger_log(const char *src_type, int level, const char *src_ta
 
     clogger_ref_inc(ref);
 
-    switch (level)
-    {
-    case CLOGGER_LEVEL_DEBUG:
-        for (int i = 0; i < LOG_CALLBACK_NUM; i++)
-        {
-            if (callback_list[i].debug_callback != NULL)
-            {
-                (*callback_list[i].debug_callback)(ref);
+    switch (level) {
+        case CLOGGER_LEVEL_DEBUG:
+            for (int i = 0; i < LOG_CALLBACK_NUM; i++) {
+                if (callback_list[i].debug_callback != NULL) {
+                    (*callback_list[i].debug_callback)(ref);
+                }
             }
-        }
-        break;
+            break;
 
-    case CLOGGER_LEVEL_INFO:
-        for (int i = 0; i < LOG_CALLBACK_NUM; i++)
-        {
-            if (callback_list[i].info_callback != NULL)
-            {
-                (*callback_list[i].info_callback)(ref);
+        case CLOGGER_LEVEL_INFO:
+            for (int i = 0; i < LOG_CALLBACK_NUM; i++) {
+                if (callback_list[i].info_callback != NULL) {
+                    (*callback_list[i].info_callback)(ref);
+                }
             }
-        }
-        break;
+            break;
 
-    case CLOGGER_LEVEL_VERBOSE:
-        for (int i = 0; i < LOG_CALLBACK_NUM; i++)
-        {
-            if (callback_list[i].verbose_callback != NULL)
-            {
-                (*callback_list[i].verbose_callback)(ref);
+        case CLOGGER_LEVEL_VERBOSE:
+            for (int i = 0; i < LOG_CALLBACK_NUM; i++) {
+                if (callback_list[i].verbose_callback != NULL) {
+                    (*callback_list[i].verbose_callback)(ref);
+                }
             }
-        }
-        break;
+            break;
 
-    case CLOGGER_LEVEL_WARNING:
-        for (int i = 0; i < LOG_CALLBACK_NUM; i++)
-        {
-            if (callback_list[i].warning_callback != NULL)
-            {
-                (*callback_list[i].warning_callback)(ref);
+        case CLOGGER_LEVEL_WARNING:
+            for (int i = 0; i < LOG_CALLBACK_NUM; i++) {
+                if (callback_list[i].warning_callback != NULL) {
+                    (*callback_list[i].warning_callback)(ref);
+                }
             }
-        }
-        break;
+            break;
 
-    case CLOGGER_LEVEL_ERROR:
-        for (int i = 0; i < LOG_CALLBACK_NUM; i++)
-        {
-            if (callback_list[i].error_callback != NULL)
-            {
-                (*callback_list[i].error_callback)(ref);
+        case CLOGGER_LEVEL_ERROR:
+            for (int i = 0; i < LOG_CALLBACK_NUM; i++) {
+                if (callback_list[i].error_callback != NULL) {
+                    (*callback_list[i].error_callback)(ref);
+                }
             }
-        }
-        break;
+            break;
 
-    case CLOGGER_LEVEL_WTF:
-        for (int i = 0; i < LOG_CALLBACK_NUM; i++)
-        {
-            if (callback_list[i].wtf_callback != NULL)
-            {
-                (*callback_list[i].wtf_callback)(ref);
+        case CLOGGER_LEVEL_WTF:
+            for (int i = 0; i < LOG_CALLBACK_NUM; i++) {
+                if (callback_list[i].wtf_callback != NULL) {
+                    (*callback_list[i].wtf_callback)(ref);
+                }
             }
-        }
-        break;
+            break;
 
-    default:
-        break;
+        default:
+            break;
     }
 
     clogger_ref_dec(ref);
     va_end(ap);
+}
+
+CLOGGER_API
+void clogger_debug(const char *tag, const char *msg) {
+    clogger_log(CLOGGER_TYPE, CLOGGER_LEVEL_DEBUG, tag, "%s", msg);
+}
+
+CLOGGER_API
+void clogger_info(const char *tag, const char *msg) {
+    clogger_log(CLOGGER_TYPE, CLOGGER_LEVEL_INFO, tag, "%s", msg);
+}
+
+CLOGGER_API
+void clogger_verbose(const char *tag, const char *msg) {
+    clogger_log(CLOGGER_TYPE, CLOGGER_LEVEL_VERBOSE, tag, "%s", msg);
+}
+
+CLOGGER_API
+void clogger_warning(const char *tag, const char *msg) {
+    clogger_log(CLOGGER_TYPE, CLOGGER_LEVEL_WARNING, tag, "%s", msg);
+}
+
+CLOGGER_API
+void clogger_error(const char *tag, const char *msg) {
+    clogger_log(CLOGGER_TYPE, CLOGGER_LEVEL_ERROR, tag, "%s", msg);
+}
+
+CLOGGER_API
+void clogger_wtf(const char *tag, const char *msg) {
+    clogger_log(CLOGGER_TYPE, CLOGGER_LEVEL_WTF, tag, "%s", msg);
 }

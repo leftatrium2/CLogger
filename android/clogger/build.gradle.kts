@@ -19,7 +19,7 @@ android {
         consumerProguardFiles("consumer-rules.pro")
         externalNativeBuild {
             cmake {
-                cppFlags += ""
+                arguments += "-DANDROID_STL=none"
             }
         }
         ndk {
@@ -41,6 +41,14 @@ android {
         sourceCompatibility = JavaVersion.VERSION_1_8
         targetCompatibility = JavaVersion.VERSION_1_8
     }
+    buildFeatures {
+        prefabPublishing = true
+    }
+    prefab {
+        create("clogger") {
+            headers = "src/main/cpp/prefab_include"
+        }
+    }
     externalNativeBuild {
         cmake {
             path = file("src/main/cpp/CMakeLists.txt")
@@ -55,7 +63,7 @@ mavenPublishing {
     signAllPublications()
 
     // 替换为你在第 1 步认证通过的 groupId
-    coordinates("io.github.leftatrium2", "clogger", "1.0.0")
+    coordinates("io.github.leftatrium2", "clogger", "1.0.1")
 
     configure(
         AndroidSingleVariantLibrary(

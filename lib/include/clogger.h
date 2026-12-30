@@ -1,7 +1,7 @@
 #ifndef _CLOGGER_H_
 #define _CLOGGER_H_
 
-#ifdef _cplusplus
+#ifdef __cplusplus
 extern "C"
 {
 #endif
@@ -48,8 +48,14 @@ extern clogger_queue q_log_queue;
 void free_log_ref(clogger_ref *ref);
 void clogger_init(void);
 CLOGGER_API void clogger_log(const char *src_type, int level, const char *src_tag, const char *fmt, ...);
+CLOGGER_API void clogger_debug(const char *tag, const char *msg);
+CLOGGER_API void clogger_info(const char *tag, const char *msg);
+CLOGGER_API void clogger_verbose(const char *tag, const char *msg);
+CLOGGER_API void clogger_warning(const char *tag, const char *msg);
+CLOGGER_API void clogger_error(const char *tag, const char *msg);
+CLOGGER_API void clogger_wtf(const char *tag, const char *msg);
 
-#ifdef _cplusplus
+#ifdef __cplusplus
 }
 #endif
 
