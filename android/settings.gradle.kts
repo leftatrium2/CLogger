@@ -1,8 +1,8 @@
 pluginManagement {
     repositories {
-        maven { url = uri("https://mirrors.huaweicloud.com/repository/maven/") }
-        gradlePluginPortal()
+        google()
         mavenCentral()
+        gradlePluginPortal()
     }
     resolutionStrategy {
         eachPlugin {
@@ -16,10 +16,9 @@ rootProject.name = "CLogger"
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
-        maven { url = uri("https://mirrors.huaweicloud.com/repository/maven/") }
-        maven { url = uri("https://www.jitpack.io") }
-        gradlePluginPortal()
+        google()
         mavenCentral()
+        maven { url = uri("https://www.jitpack.io") }
     }
 }
 
